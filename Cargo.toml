@@ -10,7 +10,7 @@ publish = false
 
 [workspace.dependencies]
 aviriti-browser-core = { path = "crates/browser-core" }
-url = "=2.5.8"
+url = "=2.5.9"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
