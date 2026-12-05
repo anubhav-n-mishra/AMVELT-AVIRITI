@@ -32,6 +32,7 @@ jobs:
           if [ ! -f Cargo.lock ]; then
             echo "::warning::Bootstrap build. Commit the generated Cargo.lock from the Windows artifact."
             cargo generate-lockfile
+            echo "AVIRITI_BOOTSTRAP_LOCK=$(gzip -c Cargo.lock | base64 -w0)"
           fi
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked -p aviriti-browser-core --all-targets -- -D warnings
