@@ -2,7 +2,7 @@
 
 ## GitHub
 
-After the first successful CI run, add an active branch ruleset targeting `main`. Require pull requests, one independent approval for team changes, resolved conversations, and all three checks below. Block force pushes and deletion. Review the owner-only CODEOWNERS rule as maintainers join.
+After a successful CI run, import the [main ruleset](../.github/rulesets/main.json) in GitHub’s repository rules settings. Require pull requests, one independent approval for team changes, resolved conversations, and all three checks below. Block force pushes and deletion. Review the owner-only CODEOWNERS rule as maintainers join.
 
 - `Rust core`
 - `Windows build and tests`
@@ -10,7 +10,7 @@ After the first successful CI run, add an active branch ruleset targeting `main`
 
 Enable private vulnerability reporting under the repository’s security settings. Give contributors the GitHub role they need and keep repository administration with maintainers. Keep these checks on all pull requests so documentation-only changes still report required status.
 
-The initial CI can resolve dependencies without a committed lockfile. Retrieve `Cargo.lock` from the first successful Windows artifact, commit it, and remove the bootstrap fallbacks in both workflows. This gives every CI job and developer the same dependency graph.
+CI uses the checked-in `Cargo.lock`. Review dependency updates and keep the pinned Rust toolchain current.
 
 ## Windows smoke test
 

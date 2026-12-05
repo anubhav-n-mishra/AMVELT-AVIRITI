@@ -21,11 +21,5 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup show active-toolchain
-      - name: Resolve dependencies during bootstrap
-        run: |
-          if [ ! -f Cargo.lock ]; then
-            echo "::warning::Audit resolved a bootstrap lockfile."
-            cargo generate-lockfile
-          fi
       - run: cargo install cargo-audit --version 0.22.0 --locked
       - run: cargo audit --file Cargo.lock

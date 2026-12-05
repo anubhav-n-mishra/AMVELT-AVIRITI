@@ -11,7 +11,7 @@ cargo test --locked --workspace
 cargo build --locked --release -p aviriti
 ```
 
-For the first build, generate `Cargo.lock` with `cargo generate-lockfile` if it is absent. Commit the lockfile for subsequent builds. On Linux, use `cargo test --locked -p aviriti-browser-core`.
+Commit `Cargo.lock` with dependency changes. On Linux, use `cargo test --locked -p aviriti-browser-core`.
 
 Before changing desktop behavior, check the [Windows smoke test](docs/maintainers.md#windows-smoke-test). Record results in your pull request. Add focused regression coverage when changing navigation policy or any other behavior with a defined failure case.
 
