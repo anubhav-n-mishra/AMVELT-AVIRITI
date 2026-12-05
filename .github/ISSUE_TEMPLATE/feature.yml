@@ -1,0 +1,10 @@
+name: Feature proposal
+description: Describe a workflow AVIRITI should support.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: User and workflow
+      description: Describe the task, current friction, and how someone would verify the improvement.
+    validations:
+      required: true

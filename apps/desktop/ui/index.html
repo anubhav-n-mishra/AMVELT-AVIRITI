@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AVIRITI Toolbar</title>
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/toolbar.js"></script>
+</head>
+<body>
+    <form id="navigation" aria-label="Browser navigation">
+        <span class="wordmark">AVIRITI</span>
+        <button id="back" type="button" aria-label="Back" disabled>←</button>
+        <button id="forward" type="button" aria-label="Forward" disabled>→</button>
+        <button id="reload" type="button" aria-label="Reload">↻</button>
+        <input id="address" aria-label="Address" placeholder="Enter a web address" spellcheck="false"
+            autocomplete="off" maxlength="4096" autofocus>
+        <button type="submit">Go</button>
+    </form>
+</body>
+</html>

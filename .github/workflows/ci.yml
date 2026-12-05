@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  core:
+    name: Rust core
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain
+      - name: Resolve dependencies
+        run: |
+          if [ ! -f Cargo.lock ]; then
+            echo "::warning::Bootstrap build. Commit the generated Cargo.lock from the Windows artifact."
+            cargo generate-lockfile
+          fi
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked -p aviriti-browser-core --all-targets -- -D warnings
+      - run: cargo test --locked -p aviriti-browser-core
+      - run: cargo doc --locked -p aviriti-browser-core --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  windows:
+    name: Windows build and tests
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain
+      - name: Resolve dependencies
+        shell: bash
+        run: |
+          if [ ! -f Cargo.lock ]; then
+            echo "::warning::Bootstrap build. Commit the generated Cargo.lock from the Windows artifact."
+            cargo generate-lockfile
+          fi
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --release -p aviriti
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: aviriti-windows-x64-preview
+          path: |
+            target/release/aviriti.exe
+            Cargo.lock
+          if-no-files-found: error
+          retention-days: 7

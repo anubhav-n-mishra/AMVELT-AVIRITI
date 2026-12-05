@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible AVIRITI issue.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: AVIRITI revision, Windows version, and WebView2 version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected behavior, and observed behavior
+      description: Remove private URLs, credentials, and personal information. Use the private reporting route for security issues.
+    validations:
+      required: true

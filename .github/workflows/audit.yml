@@ -1,0 +1,31 @@
+name: Dependency audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: RustSec advisory audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain
+      - name: Resolve dependencies during bootstrap
+        run: |
+          if [ ! -f Cargo.lock ]; then
+            echo "::warning::Audit resolved a bootstrap lockfile."
+            cargo generate-lockfile
+          fi
+      - run: cargo install cargo-audit --version 0.22.0 --locked
+      - run: cargo audit --file Cargo.lock

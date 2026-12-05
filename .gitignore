@@ -1,0 +1,14 @@
+/target/
+/artifacts/
+.env
+.env.*
+!.env.example
+*.log
+*.pfx
+*.p12
+*.pem
+*.key
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
